@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libreria</title>
+    <style>
+        h1{
+            color: black;
+            border: black 20px;
+        }
+        .biblioteca{
+            text-align: center;
+            color: black;
+        }
+        body{
+            background-color: lightgoldenrodyellow;
+        }
+        nav{
+            text-align: center;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="biblioteca">Biblioteca San Francisco</h1>
+    <nav>
+        <a href="#agregar">Agregar</a>
+        <a href="#retirar">Reservar</a>
+        <a href="#devolver">Devolver</a>
+        <a href="#consultar">Consultar libro</a>
+    </nav>
+    
+    <main>
+        <div id="agregra"></div>
+        <div id="reservar"></div>
+        <div id="devolver"></div>
+        <div id="consultar"></div>
+    </main>
+    <section id="agregar">
+        <form action="">
+            <h1>Agregar Libro</h1>
+            <label for="">Nombre</label>
+            <input type="text" id="nombre1"><br>
+            <label for="">Autor</label>
+            <input type="text" id="autor1"><br>
+            <label for="">Año</label>
+            <input type="text" id="año1"><br>
+            <input type="button" onclick="agregar()" value="Agregar">
+            <br><hr>
+        </form>
+        <p id="mostrar_libro"></p>  
+    </section>
+   
+    <section id="devolver">
+        <form action="">
+            <h1>Devolver Libro</h1>
+            <label for="">Nombre del libro</label>
+            <input type="text" id="nombre_devolver"><br>
+            <label for="">Socio</label>
+            <input type="text" id="socio_devolver"><br>
+            <label for="">Fecha de devolución</label>
+            <input type="date" id="fecha_devolver"><br>
+            <input type="button" onclick="devolver()" value="Devolver">
+            <br>
+        </form>
+        <p id="mostrar_devolución"></p>
+    </section>
+
+    <section id="retirar">
+        <form action="">
+            <h1>Reservar libro</h1>
+            <label for="">Nombre del libro</label>
+            <input type="text" id="nombre_retirar"><br>
+            <label for="">Socio</label>
+            <input type="text" id="socio_retirar"><br>
+            <label for="">Fecha de devolución</label>
+            <input type="date" id="fecha_retirar"><br>
+            <input type="button" onclick="retirar()" value="Retirar">
+            <br><hr>
+        </form>
+        <p id="mostrar_retiro"></p>
+    </section>
+
+    <section id="consultar">
+        <form action="">
+            <h1>Consultar libro</h1>
+            <label for="">Nombre</label>
+            <input type="text" id="nombre_estado"><br>
+            <label for="">Autor</label>
+            <input type="text" id="autor_estado"><br>
+            <input type="button" onclick="consultar()" value="Consultar">
+            <br><hr>
+        </form>
+        <p id="mostrar_consultar"></p>
+    </section>
+
+    
+</body>
+</html>
+<script>
+    function agregar(){
+        var nombre1=document.getElementById("nombre1").value
+        var autor1=document.getElementById("autor1").value
+        var año1=parseInt(document.getElementById("año1").value)
+
+        var listado_libro=[]
+        var libro= {nombre1, autor1, año1}
+        listado_libro.push(libro)
+
+        for(i=0; i< listado_libro.length; i++){
+            document.getElementById("mostrar_libro").innerHTML += "El libro es " + nombre1 + " , del autor " + autor1 + " y el Año " + año1 + " fue agregado"
+
+        }
+        
+        document.getElementById("nombre1").value=""
+        document.getElementById("autor1").value=""
+        document.getElementById("año1").value=""
+        
+        var libro1= new biblioteca(nombre, autor, año)
+
+    }
+
+    function devolver(){
+        var nombre2=document.getElementById("nombre_devolver").value
+        var socio2=document.getElementById("socio_devolver").value
+        var fecha2=parseInt(document.getElementById("fecha_devolver").value)
+
+        document.getElementById("mostrar_devolución").innerHTML= "El libro es " + nombre2 + ", Socio " + socio2 + ", Fecha: " + fecha2 + " fue devuelto"
+
+        document.getElementById("nombre_devolver").value=""
+        document.getElementById("autor_devolver").value=""
+        document.getElementById("fecha_devolver").value=""
+
+    }
+
+    function retirar(){
+        var nombre3=document.getElementById("nombre_retirar").value
+        var socio3=document.getElementById("socio_retirar").value
+        var fecha3=parseInt(document.getElementById("fecha_retirar").value)
+
+        document.getElementById("mostrar_retiro").innerHTML= "El libro es " + nombre3 + ", Socio: " + socio3 + ", Fecha: " + fecha3 + " fue retirado"
+        
+        document.getElementById("nombre_retirar").value=""
+        document.getElementById("autor_retirar").value=""
+        document.getElementById("fecha_retirar").value=""
+
+    }
+
+    function consultar(){
+        var nombre4=document.getElementById("nombre_estado").value
+        var autor4=document.getElementById("autor_estado").value
+
+        document.getElementById("mostrar_consultar").innerHTML= "El libro es " + nombre4 + ", del autor " + autor4
+        
+        document.getElementById("nombre_estado").value=""
+        document.getElementById("autor_estado").value=""
+    }
+
+    class biblioteca{
+        conductor(nombre, autor, año, estado){
+            this.nombre= nombre
+            this.autor= aitor
+            this.año= año
+            this.estado= disponible
+        }
+
+        Mostrarlibro(){
+
+        }
+
+        Devolver_libro(){
+
+        }
+
+        Retirar_libro(){
+            if(this.estado == disponible){
+                this.estado== retirado
+                return this.estado
+            }else{
+                return "No disponble"
+            }
+        }
+        
+    }
+</script>
